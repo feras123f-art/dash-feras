@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    
+   
+    <link rel="stylesheet" href="assets/css/custom.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- DataTables Bootstrap 5 -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
+
+    <script>
+        window.onload = function () {
+
+            document.getElementById("loader").style.display = "none";
+
+
+        }
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css">
+
+</head>
+
+
+
+<body style="background-color: black;">
+
+    <div class="" id="loader" style="width: 100%;">
+        <img src="assets/images/loader-svg.webp" width="50" alt="">
+    </div>
+
+    <div class="main-wrapper">
+        <nav class="fixed-top">
+            <header class="header d-flex justify-content-between py-1">
+                <div class="right-header d-flex align-items-center gap-3">
+                    <div class="logo d-none d-md-block">
+                        <a class="text-white" href="index.html">لوحة تحكم المتجر</a>
+                    </div>
+
+                    <div class="px-3"></div>
+                    <a href="#"><i class="fa-solid fa-chart-bar" id="sidebar-toggle"></i></a>
+                    <form action="" class="d-none d-md-block">
+                        <input type="text" class="form-control" placeholder="أكتب اسم المنتج للبحث🔍">
+                    </form>
+
+                                   <button id="theme-toggle" class="btn btn-outline-light ms-2">
+    <i class="fa-solid fa-moon"></i>
+</button>
+
+                </div>
+
+                <div class="left-header d-flex align-items-center gap-3 px-3">
+                    <div class="icons d-flex gap-3">
+                        <a class="position-relative comment" href=""><i class="fa-regular fa-comment"></i></a>
+
+
+                        <div class="messages-container position-relative" id="messages-container">
+                            <i class="fa-regular fa-envelope"></i>
+                            <div class="messages-dropdown" id="messages-area">
+
+                                <div class="messages-header">
+                                    <h5 >أحدث الرسائل</h5>
+                                    <span class="badge-count">5</span>
+                                </div>
+
+                              <div class="messages-body">
+
+<div class="message-item">
+<img src="https://i.pravatar.cc/50?img=11">
+<div class="message-content">
+<h6>محمد الخالد</h6>
+<p>لدي استفسار بخصوص الطلب...</p>
+</div>
+<span class="time">2m</span>
+</div>
+
+<div class="message-item unread">
+<img src="https://i.pravatar.cc/50?img=32">
+<div class="message-content">
+<h6>ريم أحمد</h6>
+<p>تم إرسال الفاتورة</p>
+</div>
+<span class="time">5m</span>
+</div>
+
+<div class="message-item unread">
+<img src="https://i.pravatar.cc/50?img=5">
+<div class="message-content">
+<h6>مرح سامر</h6>
+<p>هل يمكن تعديل الطلب؟</p>
+</div>
+<span class="time">7m</span>
+</div>
+
+<div class="message-item unread">
+<img src="https://i.pravatar.cc/50?img=47">
+<div class="message-content">
+<h6>سارة محمود</h6>
+<p>وصلتني اللعبة شكراً لكم</p>
+</div>
+<span class="time">12m</span>
+</div>
+
+<div class="message-item unread">
+<img src="https://i.pravatar.cc/50?img=18">
+<div class="message-content">
+<h6>مازن خليل</h6>
+<p>متى سيتم شحن الطلب؟</p>
+</div>
+<span class="time">20m</span>
+</div>
+
+<div class="message-item unread">
+<img src="https://i.pravatar.cc/50?img=25">
+<div class="message-content">
+<h6>لين عبدو</h6>
+<p>أريد معرفة العروض الجديدة</p>
+</div>
+<span class="time">25m</span>
+</div>
+
+<div class="message-item unread">
+<img src="https://i.pravatar.cc/50?img=44">
+<div class="message-content">
+<h6>نور الحسين</h6>
+<p>تم استلام الطلب بنجاح</p>
+</div>
+<span class="time">40m</span>
+</div>
+
+</div>
+
+                                <div class="messages-footer">
+                                    عرض كل الرسائل
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+
+
+                        <a class="position-relative bell" href=""><i class="fa-regular fa-bell"></i></a>
+                        <a class="position-relative heart" href=""><i class="fa-regular fa-heart"></i></a>
+                    </div>
+
+                    <div class="avatar">
+                        <img src="assets/images/avatar.jpg" alt="">
+                    </div>
+
+                    <a href="#users-online" data-bs-toggle="offcanvas"><i
+                            class="fa-solid fa-bars-staggered active-users"></i></a>
+
+                </div>
+            </header>
+        </nav>
+
+        <div class="sidebar closed " id="sidebar">
+            <div class="profile">
+                <div class="gamepad-logo">
+                    <svg width="70" height="70" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 9H18C20.2091 9 22 10.7909 22 13V15
+             C22 16.1046 21.1046 17 20 17
+             C18.8954 17 18 16.1046 18 15
+             V14H6V15
+             C6 16.1046 5.10457 17 4 17
+             C2.89543 17 2 16.1046 2 15V13
+             C2 10.7909 3.79086 9 6 9Z" fill="#7c3aed" />
+                        <circle cx="16.5" cy="12.5" r="0.9" fill="white" />
+                        <circle cx="18.5" cy="11.5" r="0.9" fill="white" />
+                        <rect x="6.5" y="11" width="3" height="1" rx="0.5" fill="white" />
+                        <rect x="7.5" y="10" width="1" height="3" rx="0.5" fill="white" />
+                    </svg>
+                </div>
+                <h3 class="text-white fw-bold">GameZone</h3>
+                <h6 class="text-white">مستوى مختلف في عالم الغيمينغ</h6>
+            </div>
+
+            <ul class="ul-sidebar">
+                <li class="mb-2 active">
+                    <i class="fa-solid fa-house-user fs-5"></i>
+                    <a href="index.html" class="m-r-10">الصفحة الرئيسية</a>
+                </li>
+                <li class="mb-2">
+                    <i class="fa-solid fa-gamepad fs-5"></i>
+                    <a href="games.html" class="m-r-10">الألعاب</a>
+                </li>
+                <li class="mb-2">
+                    <i class="fa-solid fa-computer-mouse fs-5"></i>
+                    <a href="blog.html" class="m-r-10">المدونة</a>
+                </li>
+                <li class="mb-2">
+                    <i class="fa-solid fa-desktop fs-5"></i>
+                    <a href="" class="m-r-10">معدات الغيمنغ</a>
+                </li>
+                <li class="mb-2">
+                    <i class="fa-solid fa-tags fs-5"></i>
+                    <a href="" class="m-r-10">العروض</a>
+                </li>
+                <li class="mb-2">
+                    <i class="fa-solid fa-star fs-5"></i>
+                    <a href="" class="m-r-10">الأكثر مبيعاً</a>
+                </li>
+                <li class="mb-2">
+                    <i class="fa-solid fa-fire fs-5"></i>
+                    <a href="" class="m-r-10">ألعاب جديدة</a>
+                </li>
+                <li class="mb-2">
+                    <i class="fa-solid fa-heart fs-5"></i>
+                    <a href="" class="m-r-10">المفضلة</a>
+                </li>
+                <li class="mb-2">
+                    <i class="fa-solid fa-cart-shopping fs-5"></i>
+                    <a href="" class="m-r-10">الطلبات</a>
+                </li>
+                <li class="mb-2">
+                    <i class="fa-solid fa-user fs-5"></i>
+                    <a href="" class="m-r-10">حسابي</a>
+                </li>
+                <li class="mb-2">
+                    <i class="fa-solid fa-gear fs-5"></i>
+                    <a href="" class="m-r-10">الإعدادات</a>
+                </li>
+                <li class="mb-2">
+                    <i class="fa-solid fa-right-from-bracket fs-5"></i>
+                    <a href="" class="m-r-10">تسجيل الخروج</a>
+                </li>
+
+
+            </ul>
+
+        </div>
+
+
+        <div class="content expanded" style="margin-top: 25px;" id="content">
+            <div class="inner-content">
+                <div class="container-fluid">
+                    <div class="container-fluid mt-3 px-2">
+                        <div class="card p-2 p-md-3 text-white f1 w-100">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h4 class="mb-0">📦 المنتجات</h4>
+                                <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#add-game">
+                                    إضافة منتج
+                                    جديد
+                                </button>
+                            </div>
+
+                                       <div class="table-responsive">
+    <table id="example" class="table table-hover align-middle text-center w-100">
+
+    <thead class="table-dark">
+        <tr>
+          
+<th>#</th>
+<th>الصورة</th>
+<th>اسم المنتج</th>
+<th>السعر</th>
+<th>الحالة</th>
+<th>العمليات</th>
+        </tr>
+    </thead>
+
+                       <tbody>
+
+<tr>
+<td>1</td>
+<td><img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db" width="55" class="rounded"></td>
+<td>PlayStation 5 Console</td>
+<td>$499</td>
+<td><span class="badge bg-success">متوفر</span></td>
+<td>
+<a class="btn btn-sm btn-outline-info">عرض</a>
+<a href="#edit-game" data-bs-toggle="modal" class="btn btn-sm btn-outline-warning">تعديل</a>
+<a data-bs-toggle="modal" href="#delelt-game" class="btn btn-sm btn-outline-danger">حذف</a>
+</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td><img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQ_HXXRHKvCoEj1Njh-AlRD7izFST-yQAM073_MfSDXXVxDMsrMg2xaceqNYS0GlXxOtM1JAkPrZjnCMWt2AN0kiyjSim3tnhMBNS-_fyqSULb9lYyUygLWZ_Nf5Kz8k5UEY_gnbpk&usqp=CAc" width="55" class="rounded"></td>
+<td>Xbox Series X</td>
+<td>$479</td>
+<td><span class="badge bg-success">متوفر</span></td>
+<td>
+<a class="btn btn-sm btn-outline-info">عرض</a>
+<a href="#edit-game" data-bs-toggle="modal" class="btn btn-sm btn-outline-warning">تعديل</a>
+<a data-bs-toggle="modal" href="#delelt-game" class="btn btn-sm btn-outline-danger">حذف</a>
+</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td><img src="data:image/jpeg;base64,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" width="55" class="rounded"></td>
+<td>Gaming Headset RGB</td>
+<td>$89</td>
+<td><span class="badge bg-warning text-dark">كمية قليلة</span></td>
+<td>
+<a class="btn btn-sm btn-outline-info">عرض</a>
+<a href="#edit-game" data-bs-toggle="modal" class="btn btn-sm btn-outline-warning">تعديل</a>
+<a data-bs-toggle="modal" href="#delelt-game" class="btn btn-sm btn-outline-danger">حذف</a>
+</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td><img src="data:image/jpeg;base64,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" width="55" class="rounded"></td>
+<td>Mechanical Keyboard RGB</td>
+<td>$120</td>
+<td><span class="badge bg-success">متوفر</span></td>
+<td>
+<a class="btn btn-sm btn-outline-info">عرض</a>
+<a href="#edit-game" data-bs-toggle="modal" class="btn btn-sm btn-outline-warning">تعديل</a>
+<a data-bs-toggle="modal" href="#delelt-game" class="btn btn-sm btn-outline-danger">حذف</a>
+</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td><img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3" width="55" class="rounded"></td>
+<td>Gaming Mouse Pro</td>
+<td>$65</td>
+<td><span class="badge bg-danger">غير متوفر</span></td>
+<td>
+<a class="btn btn-sm btn-outline-info">عرض</a>
+<a href="#edit-game" data-bs-toggle="modal" class="btn btn-sm btn-outline-warning">تعديل</a>
+<a data-bs-toggle="modal" href="#delelt-game" class="btn btn-sm btn-outline-danger">حذف</a>
+</td>
+</tr>
+
+<tr>
+<td>6</td>
+<td><img src="https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf" width="55" class="rounded"></td>
+<td>4K Gaming Monitor 27"</td>
+<td>$399</td>
+<td><span class="badge bg-success">متوفر</span></td>
+<td>
+<a class="btn btn-sm btn-outline-info">عرض</a>
+<a href="#edit-game" data-bs-toggle="modal" class="btn btn-sm btn-outline-warning">تعديل</a>
+<a data-bs-toggle="modal" href="#delelt-game" class="btn btn-sm btn-outline-danger">حذف</a>
+</td>
+</tr>
+
+<tr>
+<td>7</td>
+<td><img src="https://images.unsplash.com/photo-1600080972464-8e5f35f63d08" width="55" class="rounded"></td>
+<td>Nintendo Switch OLED</td>
+<td>$349</td>
+<td><span class="badge bg-success">متوفر</span></td>
+<td>
+<a class="btn btn-sm btn-outline-info">عرض</a>
+<a href="#edit-game" data-bs-toggle="modal" class="btn btn-sm btn-outline-warning">تعديل</a>
+<a data-bs-toggle="modal" href="#delelt-game" class="btn btn-sm btn-outline-danger">حذف</a>
+</td>
+</tr>
+
+<tr>
+<td>8</td>
+<td><img src="https://images.unsplash.com/photo-1621259182978-fbf93132d53d" width="55" class="rounded"></td>
+<td>Gaming Chair Pro</td>
+<td>$220</td>
+<td><span class="badge bg-success">متوفر</span></td>
+<td>
+<a class="btn btn-sm btn-outline-info">عرض</a>
+<a href="#edit-game" data-bs-toggle="modal" class="btn btn-sm btn-outline-warning">تعديل</a>
+<a data-bs-toggle="modal" href="#delelt-game" class="btn btn-sm btn-outline-danger">حذف</a>
+</td>
+</tr>
+
+<tr>
+<td>9</td>
+<td><img src="https://images.unsplash.com/photo-1616296425622-4560a2ad83de" width="55" class="rounded"></td>
+<td>RGB Gaming Mouse Pad</td>
+<td>$39</td>
+<td><span class="badge bg-success">متوفر</span></td>
+<td>
+<a class="btn btn-sm btn-outline-info">عرض</a>
+<a href="#edit-game" data-bs-toggle="modal" class="btn btn-sm btn-outline-warning">تعديل</a>
+<a data-bs-toggle="modal" href="#delelt-game" class="btn btn-sm btn-outline-danger">حذف</a>
+</td>
+</tr>
+
+<tr>
+<td>10</td>
+<td><img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575" width="55" class="rounded"></td>
+<td>DualSense Wireless Controller</td>
+<td>$69</td>
+<td><span class="badge bg-warning text-dark">كمية قليلة</span></td>
+<td>
+<a class="btn btn-sm btn-outline-info">عرض</a>
+<a href="#edit-game" data-bs-toggle="modal" class="btn btn-sm btn-outline-warning">تعديل</a>
+<a data-bs-toggle="modal" href="#delelt-game" class="btn btn-sm btn-outline-danger">حذف</a>
+</td>
+</tr>
+
+</tbody>
+
+
+                            </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- DataTables -->
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+
+    <!-- تفعيل DataTable -->
+     
+<script>
+$(document).ready(function () {
+
+let table = $('#example').DataTable({
+
+responsive: true,
+autoWidth: false,
+pageLength: 10,
+
+language: {
+search: "بحث:",
+lengthMenu: "عرض _MENU_ منتج",
+info: "عرض _START_ إلى _END_ من أصل _TOTAL_ منتج",
+infoEmpty: "لا توجد منتجات",
+zeroRecords: "لا توجد نتائج مطابقة",
+paginate: {
+next: "التالي",
+previous: "السابق"
+}
+}
+
+});
+
+
+
+
+
+
+
+    
+    let currentCount = table.rows().count();
+    let target = 100;
+
+    while(currentCount < target){
+
+        let index = currentCount + 1;
+
+        table.row.add([
+            index,
+            '<img src="https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf" width="55" class="rounded">',
+            'Gaming Product ' + index,
+            '$' + (50 + index),
+            '<span class="badge bg-success">متوفر</span>',
+            `
+            <a class="btn btn-sm btn-outline-info">عرض</a>
+            <a class="btn btn-sm btn-outline-warning">تعديل</a>
+            <a class="btn btn-sm btn-outline-danger">حذف</a>
+            `
+        ]);
+
+        currentCount++;
+    }
+
+    table.draw(false);
+
+});
+</script>
+
+
+
+
+    <!-- add play  -->
+    <!--start add product  -->
+
+    <div class="modal fade" id="add-game" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">اضافة منتج جديد</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                    <form>
+
+                        <div class="row">
+                            <div class="mb-3 col">
+                                <label class="form-label">اسم المنتج :</label>
+                                <input type="text" class="form-control" placeholder="الرجاء ادخال اسم المنتج">
+
+                            </div>
+
+                            <div class="mb-3 col">
+                                <label class="form-label">سعر المنتج :</label>
+                                <input type="text" class="form-control" placeholder="الرجاء ادخال سعر المنتج">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col w-100">
+                                <label class="form-label">الحالة :</label>
+                                <div class="dropdown">
+                                    <button class="btn btn-primary dropdown-toggle" type="button"
+                                        data-bs-toggle="dropdown" aria-expanded="false">
+                                        الحالة
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li> <a href="" class="btn btn-success btn-sm w-100">متوفر</a></li>
+                                        <li> <a href="" class="btn btn-danger btn-sm w-100">غير متوفر </a></li>
+
+                                    </ul>
+                                </div>
+                            </div>
+
+
+                            <div class="mb-3 col">
+                                <label class="form-label">رقم المنتج :</label>
+                                <input type="text" class="form-control" placeholder="الرجاء ادخال رقم المنتج">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="form-label">التفاصيل</label>
+                            <textarea class="form-control" name="" id=""></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="formFile" class="form-label">تحميل صورة المنتج:</label>
+                            <input class="form-control" type="file" name="" id="">
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">اغلاق</button>
+                            <button type="button" class="btn btn-primary">احفظ التغييرات</button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!--  end add product  -->
+
+
+    <!-- add play  -->
+    <!--start edit product  -->
+
+    <div class="modal fade" id="edit-game" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header d-flex justify-content-between align-items-center">
+
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">تعديل بيانات المنتج</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                    <form>
+
+                        <div class="row">
+                            <div class="mb-3 col">
+                                <label class="form-label">اسم المنتج :</label>
+                                <input type="text" class="form-control" placeholder="الرجاء ادخال اسم المنتج"
+                                    value="PlayStation 5">
+
+                            </div>
+
+                            <div class="mb-3 col">
+                                <label class="form-label">سعر المنتج :</label>
+                                <input type="text" class="form-control" placeholder="الرجاء ادخال سعر المنتج"
+                                    value="255$">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col w-100">
+                                <label class="form-label">الحالة :</label>
+                                <div class="dropdown">
+                                    <button class="btn btn-primary dropdown-toggle" type="button"
+                                        data-bs-toggle="dropdown" aria-expanded="false">
+                                        الحالة
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li> <a href="" class="btn btn-success btn-sm w-100">متوفر</a></li>
+                                        <li> <a href="" class="btn btn-danger btn-sm w-100">غير متوفر </a></li>
+
+                                    </ul>
+                                </div>
+                            </div>
+
+
+                            <div class="mb-3 col">
+                                <label class="form-label">رقم المنتج :</label>
+                                <input type="text" class="form-control" placeholder="الرجاء ادخال رقم المنتج" value="2">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="form-label">التفاصيل</label>
+                            <textarea class="form-control" name="" id=""></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="formFile" class="form-label">تحميل صورة المنتج:</label>
+                            <input class="form-control" type="file" name="" id="">
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">اغلاق</button>
+                            <button type="button" class="btn btn-primary">تأكيد تعديل بيانات المنتج</button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!--  end edit product  -->
+
+
+
+    <!--start delete product  -->
+
+    <div class="modal fade" id="delelt-game" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog ">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">تعديل بيانات المنتج</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                    <form>
+
+
+
+
+
+                        <div class="alert alert-danger">
+                            هل أنت متأكد من عملية حذف المنتج
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">اغلاق</button>
+                            <button type="button" class="btn btn-primary">حذف المنتج</button>
+                        </div>
+
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!--  end delete product  -->
+
+
+   
+
+
+
+    <div class="offcanvas offcanvas-start" data-bs-scroll="true" data-bs-backdrop="false" tabindex="-1"
+        id="users-online" aria-labelledby="offcanvasScrollingLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="login">المستخدمين المتصلين
+
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+
+            <div class="alert alert-success">
+                كافة المستخدمين النشطين
+            </div>
+
+
+
+       <!-- 1 -->
+<!-- 1 -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot online"></span>
+            <span class="notify">3</span>
+            <img src="https://i.pravatar.cc/100?img=11" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">أحمد سامر</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 2 -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot offline"></span>
+            <img src="https://i.pravatar.cc/100?img=32" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">يارا العمر</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 3 -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot online"></span>
+            <span class="notify">1</span>
+            <img src="https://i.pravatar.cc/100?img=5" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">سارة مندو</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 4 (صورة نسائية) -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot online"></span>
+            <img src="https://i.pravatar.cc/100?img=47" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">سارة محمود</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 5 (صورة نسائية + إشعار) -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot offline"></span>
+            <span class="notify">5</span>
+            <img src="https://i.pravatar.cc/100?img=25" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">لين عبدو</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 6 -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot online"></span>
+            <img src="https://i.pravatar.cc/100?img=12" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">خالد ناصر</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 7 -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot offline"></span>
+            <span class="notify">2</span>
+            <img src="https://i.pravatar.cc/100?img=18" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">مازن خليل</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 8 (أنثى) -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot online"></span>
+            <img src="https://i.pravatar.cc/100?img=44" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">نور الحسين</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 9 -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot online"></span>
+            <span class="notify">4</span>
+            <img src="https://i.pravatar.cc/100?img=22" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">طارق العلي</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 10 (أنثى) -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot offline"></span>
+            <img src="https://i.pravatar.cc/100?img=48" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">ريم العبدالله</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 11 -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot online"></span>
+            <img src="https://i.pravatar.cc/100?img=16" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">وسيمة حداد</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 12 -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot offline"></span>
+            <span class="notify">1</span>
+            <img src="https://i.pravatar.cc/100?img=30" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">ياسمين جمعة</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 13 (أنثى) -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot online"></span>
+            <span class="notify">6</span>
+            <img src="https://i.pravatar.cc/100?img=49" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">هبة عيسى</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 14 -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot offline"></span>
+            <img src="https://i.pravatar.cc/100?img=8" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">فادي الشامي</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 15 -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot online"></span>
+            <img src="https://i.pravatar.cc/100?img=14" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">علي الحسن</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+
+
+        </div>
+
+
+
+
+
+    </div>
+
+   <script>
+const toggleBtn = document.getElementById("sidebar-toggle");
+const sidebar = document.getElementById("sidebar");
+const content = document.getElementById("content");
+const header = document.querySelector(".main-header");
+
+toggleBtn.addEventListener("click", function(e){
+    e.preventDefault();
+    sidebar.classList.toggle("closed");
+    content.classList.toggle("expanded");
+});
+</script>
+
+
+
+
+
+
+
+
+<script>
+const themeToggle = document.getElementById("theme-toggle");
+
+function applyTheme(theme){
+    if(theme === "light"){
+        document.documentElement.classList.add("light-mode");
+        themeToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+    } else {
+        document.documentElement.classList.remove("light-mode");
+        themeToggle.innerHTML = '<i class="fa-solid fa-moon"></i>';
+    }
+}
+
+// تحميل الثيم عند فتح الصفحة
+applyTheme(localStorage.getItem("theme") || "dark");
+
+// عند الضغط
+themeToggle.addEventListener("click", function () {
+    const isLight = document.documentElement.classList.contains("light-mode");
+    const newTheme = isLight ? "dark" : "light";
+    localStorage.setItem("theme", newTheme);
+    applyTheme(newTheme);
+});
+</script>
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="assets//js/charts.js"></script>
+    <script src="assets/js/bootstrap.js"></script>
+    <script src="assets/js/script.js"></script>
+
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/2.5.0/js/responsive.bootstrap5.min.js"></script>
+
+</body>
+
+</html>

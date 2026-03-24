@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    
+   
+    <link rel="stylesheet" href="assets/css/custom.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- DataTables Bootstrap 5 -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
+
+    <script>
+        window.onload = function () {
+
+            document.getElementById("loader").style.display = "none";
+
+
+        }
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css">
+
+</head>
+
+<body style="background-color: black;">
+
+    <div class="" id="loader" style="width: 100%;">
+        <img src="assets/images/loader-svg.webp" width="50" alt="">
+    </div>
+
+
+      <div class="main-wrapper">
+           <nav class="fixed-top">
+            <header class="header d-flex justify-content-between py-1">
+                <div class="right-header d-flex align-items-center gap-3">
+                    <div class="logo d-none d-md-block">
+                        <a class="text-white" href="index.html">لوحة تحكم المتجر</a>
+                    </div>
+
+                    <div class="px-3"></div>
+                    <a href="#"><i class="fa-solid fa-chart-bar" id="sidebar-toggle"></i></a>
+                    <form action="" class="d-none d-md-block">
+                        <input type="text" class="form-control" placeholder="أكتب اسم المنتج للبحث🔍">
+                    </form>
+
+                                   <button id="theme-toggle" class="btn btn-outline-light ms-2">
+    <i class="fa-solid fa-moon"></i>
+</button>
+
+                </div>
+
+                <div class="left-header d-flex align-items-center gap-3 px-3">
+                    <div class="icons d-flex gap-3">
+                        <a class="position-relative comment" href=""><i class="fa-regular fa-comment"></i></a>
+
+
+                        <div class="messages-container position-relative" id="messages-container">
+                            <i class="fa-regular fa-envelope"></i>
+                            <div class="messages-dropdown" id="messages-area">
+
+                                <div class="messages-header">
+                                    <h5 >أحدث الرسائل</h5>
+                                    <span class="badge-count">5</span>
+                                </div>
+
+                              <div class="messages-body">
+
+<div class="message-item">
+<img src="https://i.pravatar.cc/50?img=11">
+<div class="message-content">
+<h6>محمد الخالد</h6>
+<p>لدي استفسار بخصوص الطلب...</p>
+</div>
+<span class="time">2m</span>
+</div>
+
+<div class="message-item unread">
+<img src="https://i.pravatar.cc/50?img=32">
+<div class="message-content">
+<h6>ريم أحمد</h6>
+<p>تم إرسال الفاتورة</p>
+</div>
+<span class="time">5m</span>
+</div>
+
+<div class="message-item unread">
+<img src="https://i.pravatar.cc/50?img=5">
+<div class="message-content">
+<h6>مرح سامر</h6>
+<p>هل يمكن تعديل الطلب؟</p>
+</div>
+<span class="time">7m</span>
+</div>
+
+<div class="message-item unread">
+<img src="https://i.pravatar.cc/50?img=47">
+<div class="message-content">
+<h6>سارة محمود</h6>
+<p>وصلتني اللعبة شكراً لكم</p>
+</div>
+<span class="time">12m</span>
+</div>
+
+<div class="message-item unread">
+<img src="https://i.pravatar.cc/50?img=18">
+<div class="message-content">
+<h6>مازن خليل</h6>
+<p>متى سيتم شحن الطلب؟</p>
+</div>
+<span class="time">20m</span>
+</div>
+
+<div class="message-item unread">
+<img src="https://i.pravatar.cc/50?img=25">
+<div class="message-content">
+<h6>لين عبدو</h6>
+<p>أريد معرفة العروض الجديدة</p>
+</div>
+<span class="time">25m</span>
+</div>
+
+<div class="message-item unread">
+<img src="https://i.pravatar.cc/50?img=44">
+<div class="message-content">
+<h6>نور الحسين</h6>
+<p>تم استلام الطلب بنجاح</p>
+</div>
+<span class="time">40m</span>
+</div>
+
+</div>
+
+                                <div class="messages-footer">
+                                    عرض كل الرسائل
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+
+
+                        <a class="position-relative bell" href=""><i class="fa-regular fa-bell"></i></a>
+                        <a class="position-relative heart" href=""><i class="fa-regular fa-heart"></i></a>
+                    </div>
+
+                    <div class="avatar">
+                        <img src="assets/images/avatar.jpg" alt="">
+                    </div>
+
+                    <a href="#users-online" data-bs-toggle="offcanvas"><i
+                            class="fa-solid fa-bars-staggered active-users"></i></a>
+
+                </div>
+            </header>
+        </nav>
+
+          <div class="sidebar closed " id="sidebar">
+            <div class="profile">
+                <div class="gamepad-logo">
+                    <svg width="70" height="70" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 9H18C20.2091 9 22 10.7909 22 13V15
+             C22 16.1046 21.1046 17 20 17
+             C18.8954 17 18 16.1046 18 15
+             V14H6V15
+             C6 16.1046 5.10457 17 4 17
+             C2.89543 17 2 16.1046 2 15V13
+             C2 10.7909 3.79086 9 6 9Z" fill="#7c3aed" />
+                        <circle cx="16.5" cy="12.5" r="0.9" fill="white" />
+                        <circle cx="18.5" cy="11.5" r="0.9" fill="white" />
+                        <rect x="6.5" y="11" width="3" height="1" rx="0.5" fill="white" />
+                        <rect x="7.5" y="10" width="1" height="3" rx="0.5" fill="white" />
+                    </svg>
+                </div>
+                <h3 class="text-white fw-bold">GameZone</h3>
+                <h6 class="text-white">مستوى مختلف في عالم الغيمينغ</h6>
+            </div>
+
+            <ul class="ul-sidebar">
+                <li class="mb-2 active">
+                    <i class="fa-solid fa-house-user fs-5"></i>
+                    <a href="index.html" class="m-r-10">الصفحة الرئيسية</a>
+                </li>
+                <li class="mb-2">
+                    <i class="fa-solid fa-gamepad fs-5"></i>
+                    <a href="games.html" class="m-r-10">الألعاب</a>
+                </li>
+                <li class="mb-2">
+                    <i class="fa-solid fa-computer-mouse fs-5"></i>
+                    <a href="blog.html" class="m-r-10">المدونة</a>
+                </li>
+                <li class="mb-2">
+                    <i class="fa-solid fa-desktop fs-5"></i>
+                    <a href="" class="m-r-10">معدات الغيمنغ</a>
+                </li>
+                <li class="mb-2">
+                    <i class="fa-solid fa-tags fs-5"></i>
+                    <a href="" class="m-r-10">العروض</a>
+                </li>
+                <li class="mb-2">
+                    <i class="fa-solid fa-star fs-5"></i>
+                    <a href="" class="m-r-10">الأكثر مبيعاً</a>
+                </li>
+                <li class="mb-2">
+                    <i class="fa-solid fa-fire fs-5"></i>
+                    <a href="" class="m-r-10">ألعاب جديدة</a>
+                </li>
+                <li class="mb-2">
+                    <i class="fa-solid fa-heart fs-5"></i>
+                    <a href="" class="m-r-10">المفضلة</a>
+                </li>
+                <li class="mb-2">
+                    <i class="fa-solid fa-cart-shopping fs-5"></i>
+                    <a href="" class="m-r-10">الطلبات</a>
+                </li>
+                <li class="mb-2">
+                    <i class="fa-solid fa-user fs-5"></i>
+                    <a href="" class="m-r-10">حسابي</a>
+                </li>
+                <li class="mb-2">
+                    <i class="fa-solid fa-gear fs-5"></i>
+                    <a href="" class="m-r-10">الإعدادات</a>
+                </li>
+                <li class="mb-2">
+                    <i class="fa-solid fa-right-from-bracket fs-5"></i>
+                    <a href="" class="m-r-10">تسجيل الخروج</a>
+                </li>
+
+
+            </ul>
+
+        </div>
+
+
+
+     
+
+         <div class="content expanded" style="margin-top: 25px;" id="content">
+
+            <div class="inner-content">
+                <div class="container-fluid">
+                    <div class="container mt-5">
+                   <div class="row g-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0 text-white">📰 المدونة</h4>
+
+    <a href="add-blog.html" class="btn btn-primary fa-f1 px-4">
+        <i class="fa-solid fa-plus ms-2 fa-f"></i>
+        إضافة مدونة
+    </a>
+</div>
+
+
+    <div class="col-lg-4 col-md-6">
+        <!-- Blog Card 1 -->
+         <div class="blog-card text-white">
+
+    <img  src="assets/images/blog1.png" class="blog-img">
+
+    <div class="blog-content">
+        <span class="badge bg-info mb-2">مراجعات</span>
+
+        <h4 class="blog-title">أفضل 10 ألعاب لعام 2026</h4>
+
+        <p class="blog-text">
+            اكتشف أقوى ألعاب السنة وتجربة الجيل الجديد من الغيمينغ...
+        </p>
+
+        <!-- السطر السفلي -->
+        <div class="blog-meta">
+            <span><i class="fa-regular fa-eye text-info"></i> 1,245</span>
+            <span><i class="fa-regular fa-heart text-danger"></i> 320</span>
+            
+            <span><i class="fa-regular fa-calendar"></i> 14/02/2026</span>
+        </div>
+
+        <div class="blog-actions mt-3">
+            <a class="btn btn-sm btn-outline-info">عرض</a>
+            <a class="btn btn-sm btn-outline-warning"
+   data-bs-toggle="modal"
+   data-bs-target="#edit-game">
+تعديل
+</a>
+            <a class="btn btn-sm btn-outline-danger"
+   data-bs-toggle="modal"
+   data-bs-target="#delete-blog">
+حذف
+</a>
+        </div>
+    </div>
+
+</div>
+    </div>
+
+    <div class="col-lg-4 col-md-6">
+        <!-- Blog Card 2 -->
+         <div class="blog-card">
+    <img src="assets/images/blog2.png" class="blog-img">
+
+    <div class="blog-content">
+        <span class="badge bg-danger mb-2">جديد</span>
+
+        <h4 class="blog-title">مراجعة Valorant 2026</h4>
+
+        <p class="blog-text">
+            كل التحديثات الجديدة وأقوى الإضافات في الموسم الجديد...
+        </p>
+
+        <div class="blog-meta">
+            <span><i class="fa-regular fa-eye text-info"></i> 980</span>
+            <span><i class="fa-regular fa-heart text-danger"></i> 210</span>
+            <span><i class="fa-regular fa-calendar"></i> 10/02/2026</span>
+        </div>
+
+        <div class="mt-3">
+            <a class="btn btn-sm btn-outline-info">عرض</a>
+            <a class="btn btn-sm btn-outline-warning"
+   data-bs-toggle="modal"
+   data-bs-target="#edit-game">
+تعديل
+</a>
+            <a class="btn btn-sm btn-outline-danger"
+   data-bs-toggle="modal"
+   data-bs-target="#delete-blog">
+حذف
+</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    <div class="col-lg-4 col-md-6">
+        <!-- Blog Card 3 -->
+         <div class="blog-card">
+    <img src="assets/images/blog3.png" class="blog-img">
+
+    <div class="blog-content">
+        <span class="badge bg-warning text-dark mb-2">حصري</span>
+
+        <h4 class="blog-title">تسريبات GTA 6 الجديدة</h4>
+
+        <p class="blog-text">
+            كل ما نعرفه عن موعد الإطلاق وأسلوب اللعب الجديد...
+        </p>
+
+        <div class="blog-meta">
+            <span><i class="fa-regular fa-eye text-info"></i> 1,850</span>
+            <span><i class="fa-regular fa-heart text-danger"></i> 540</span>
+            <span><i class="fa-regular fa-calendar"></i> 05/02/2026</span>
+        </div>
+
+        <div class="mt-3">
+            <a class="btn btn-sm btn-outline-info">عرض</a>
+            <a class="btn btn-sm btn-outline-warning"
+   data-bs-toggle="modal"
+   data-bs-target="#edit-game">
+تعديل
+</a>
+            <a class="btn btn-sm btn-outline-danger"
+   data-bs-toggle="modal"
+   data-bs-target="#delete-blog">
+حذف
+</a>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+</div>
+
+
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+      </div>
+
+
+
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- DataTables -->
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+
+   <!-- تفعيل DataTable -->
+    <script>
+        $(document).ready(function () {
+            $('#example').DataTable({
+                autoWidth: false,
+                responsive: true,
+                pageLength: 10,                // الافتراضي 10
+                lengthMenu: [10, 25, 50, 100], // خيارات العرض
+                searching: true,
+                paging: true,
+                info: true,
+
+                language: {
+                    search: "🔍 بحث عن منتج:",
+                    lengthMenu: "عرض _MENU_ منتج",
+                    info: "عرض _START_ إلى _END_ من أصل _TOTAL_ منتج",
+                    infoEmpty: "لا توجد منتجات",
+                    zeroRecords: "لا توجد نتائج مطابقة",
+                    paginate: {
+                        next: "التالي",
+                        previous: "السابق"
+                    }
+                }
+            });
+        });
+
+
+    </script>
+
+
+
+
+    <!-- add play  -->
+    <!--start add product  -->
+
+    <div class="modal fade" id="add-game" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">اضافة منتج جديد</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                    <form>
+
+                        <div class="row">
+                            <div class="mb-3 col">
+                                <label class="form-label">اسم المنتج :</label>
+                                <input type="text" class="form-control" placeholder="الرجاء ادخال اسم المنتج">
+
+                            </div>
+
+                            <div class="mb-3 col">
+                                <label class="form-label">سعر المنتج :</label>
+                                <input type="text" class="form-control" placeholder="الرجاء ادخال سعر المنتج">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col w-100">
+                                <label class="form-label">الحالة :</label>
+                                <div class="dropdown">
+                                    <button class="btn btn-primary dropdown-toggle" type="button"
+                                        data-bs-toggle="dropdown" aria-expanded="false">
+                                        الحالة
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li> <a href="" class="btn btn-success btn-sm w-100">متوفر</a></li>
+                                        <li> <a href="" class="btn btn-danger btn-sm w-100">غير متوفر </a></li>
+
+                                    </ul>
+                                </div>
+                            </div>
+
+
+                            <div class="mb-3 col">
+                                <label class="form-label">رقم المنتج :</label>
+                                <input type="text" class="form-control" placeholder="الرجاء ادخال رقم المنتج">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="form-label">التفاصيل</label>
+                            <textarea class="form-control" name="" id=""></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="formFile" class="form-label">تحميل صورة المنتج:</label>
+                            <input class="form-control" type="file" name="" id="">
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">اغلاق</button>
+                            <button type="button" class="btn btn-primary">احفظ التغييرات</button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!--  end add product  -->
+
+
+    <!-- add play  -->
+    <!--start edit product  -->
+
+           <div class="modal fade" id="edit-game" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header d-flex justify-content-between align-items-center">
+
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">تعديل بيانات المدونة</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                    <form>
+
+                        <div class="row">
+                            <div class="mb-3 col">
+                                <label class="form-label">اسم المدونة</label>
+                                <input type="text" class="form-control" placeholder="الرجاء ادخال اسم المنتج"
+                                    value="PlayStation 5">
+
+                            </div>
+
+                         
+                        </div>
+
+                    
+
+                        <div>
+                            <label class="form-label">التفاصيل</label>
+                            <textarea class="form-control" name="" id=""></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="formFile" class="form-label">تحميل صورة المدونة:</label>
+                            <input class="form-control" type="file" name="" id="">
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">اغلاق</button>
+                            <button type="button" class="btn btn-primary">تأكيد تعديل بيانات المدونة</button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!--  end edit product  -->
+
+
+
+    <!--start delete product  -->
+
+    <div class="modal fade" id="delete-blog" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog ">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">حذف المدونة</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                    <form>
+
+                   
+
+                   
+
+                        <div class="alert alert-danger">
+                          هل أنت متأكد من عملية حذف المدونة
+                        </div>
+
+                       <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">اغلاق</button>
+                    <button type="button" class="btn btn-primary">حذف المدونة</button>
+                </div>
+
+
+                    </form>
+                </div>
+             
+            </div>
+        </div>
+    </div>
+
+    <!--  end delete product  -->
+
+
+   
+
+
+
+    <div class="offcanvas offcanvas-start" data-bs-scroll="true" data-bs-backdrop="false" tabindex="-1"
+        id="users-online" aria-labelledby="offcanvasScrollingLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="login">المستخدمين المتصلين
+
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+
+            <div class="alert alert-success">
+                كافة المستخدمين النشطين
+            </div>
+
+
+
+       <!-- 1 -->
+<!-- 1 -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot online"></span>
+            <span class="notify">3</span>
+            <img src="https://i.pravatar.cc/100?img=11" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">أحمد سامر</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 2 -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot offline"></span>
+            <img src="https://i.pravatar.cc/100?img=32" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">يارا العمر</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 3 -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot online"></span>
+            <span class="notify">1</span>
+            <img src="https://i.pravatar.cc/100?img=5" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">سارة مندو</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 4 (صورة نسائية) -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot online"></span>
+            <img src="https://i.pravatar.cc/100?img=47" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">سارة محمود</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 5 (صورة نسائية + إشعار) -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot offline"></span>
+            <span class="notify">5</span>
+            <img src="https://i.pravatar.cc/100?img=25" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">لين عبدو</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 6 -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot online"></span>
+            <img src="https://i.pravatar.cc/100?img=12" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">خالد ناصر</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 7 -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot offline"></span>
+            <span class="notify">2</span>
+            <img src="https://i.pravatar.cc/100?img=18" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">مازن خليل</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 8 (أنثى) -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot online"></span>
+            <img src="https://i.pravatar.cc/100?img=44" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">نور الحسين</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 9 -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot online"></span>
+            <span class="notify">4</span>
+            <img src="https://i.pravatar.cc/100?img=22" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">طارق العلي</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 10 (أنثى) -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot offline"></span>
+            <img src="https://i.pravatar.cc/100?img=48" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">ريم العبدالله</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 11 -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot online"></span>
+            <img src="https://i.pravatar.cc/100?img=16" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">وسيمة حداد</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 12 -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot offline"></span>
+            <span class="notify">1</span>
+            <img src="https://i.pravatar.cc/100?img=30" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">ياسمين جمعة</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 13 (أنثى) -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot online"></span>
+            <span class="notify">6</span>
+            <img src="https://i.pravatar.cc/100?img=49" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">هبة عيسى</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 14 -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot offline"></span>
+            <img src="https://i.pravatar.cc/100?img=8" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">فادي الشامي</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+<!-- 15 -->
+<div class="user-card item-side-menu d-flex justify-content-between align-items-center mb-3 p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="user-avatar position-relative">
+            <span class="online-dot online"></span>
+            <img src="https://i.pravatar.cc/100?img=14" width="45">
+        </div>
+        <div class="user-info">
+            <h6 class="mb-0">علي الحسن</h6>
+        </div>
+    </div>
+    <div class="user-actions d-flex gap-2">
+        <i class="fa-solid fa-phone"></i>
+        <i class="fa-solid fa-envelope"></i>
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+</div>
+
+
+
+        </div>
+
+
+
+
+
+    </div>
+
+
+ 
+
+   <script>
+const toggleBtn = document.getElementById("sidebar-toggle");
+const sidebar = document.getElementById("sidebar");
+const content = document.getElementById("content");
+const header = document.querySelector(".main-header");
+
+toggleBtn.addEventListener("click", function(e){
+    e.preventDefault();
+    sidebar.classList.toggle("closed");
+    content.classList.toggle("expanded");
+});
+</script>
+
+
+
+
+
+
+
+
+<script>
+const themeToggle = document.getElementById("theme-toggle");
+
+function applyTheme(theme){
+    if(theme === "light"){
+        document.documentElement.classList.add("light-mode");
+        themeToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+    } else {
+        document.documentElement.classList.remove("light-mode");
+        themeToggle.innerHTML = '<i class="fa-solid fa-moon"></i>';
+    }
+}
+
+// تحميل الثيم عند فتح الصفحة
+applyTheme(localStorage.getItem("theme") || "dark");
+
+// عند الضغط
+themeToggle.addEventListener("click", function () {
+    const isLight = document.documentElement.classList.contains("light-mode");
+    const newTheme = isLight ? "dark" : "light";
+    localStorage.setItem("theme", newTheme);
+    applyTheme(newTheme);
+});
+</script>
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="assets//js/charts.js"></script>
+    <script src="assets/js/bootstrap.js"></script>
+    <script src="assets/js/script.js"></script>
+
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/2.5.0/js/responsive.bootstrap5.min.js"></script>
+
+</body>
+
+</html>
